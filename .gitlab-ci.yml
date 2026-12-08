@@ -1,0 +1,10 @@
+# rca-lint: every record and skill in the shape Holmes reads (scripts/rca_lint.py). A record still in status: draft
+# fails, so an MR opened by "@sre-agent CREATE RCA" merges only after a reviewer sets status: verified
+# (project setting "Pipelines must succeed"). Same job as .github/workflows/rca-lint.yml.
+rca-lint:
+  image: public.ecr.aws/docker/library/python:3.12.7-slim
+  script:
+    - python3 scripts/rca_lint.py
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

@@ -1,0 +1,21 @@
+# rca-lint: every record and skill in the shape Holmes reads (scripts/rca_lint.py). A record still in status: draft
+# fails, so a pull request opened by "CREATE RCA" merges only after a reviewer sets status: verified
+# (make this check required in branch protection). Same job as .gitlab-ci.yml.
+name: rca-lint
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rca-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/rca_lint.py
